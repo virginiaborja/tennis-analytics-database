@@ -1,0 +1,69 @@
+# ---------------------------------------------------------------
+#  Professional Tennis Analytics Database
+# ---------------------------------------------------------------
+
+# --- Built database artifacts (regenerate with schema/ + data/load/) ---
+*.accdb
+*.mdb
+*.ldb
+*.laccdb
+*.accde
+*.db
+*.sqlite
+*.sqlite3
+
+# --- Full MySQL data dump (5.4 MB) - schema and load scripts are committed instead ---
+tennis_analytics_dump.sql
+*.dump
+*.bak
+
+# --- Large data: raw source CSVs and full generated load files ---
+#     Committed instead: data/reference/ (full lookup tables)
+#                        data/samples/   (coherent 200-match slice)
+#     Regenerate the full set with: python etl/build_dataset.py
+data/raw/
+data/processed/
+
+# --- Local credentials / machine-specific setup (never commit) ---
+tools/reset_init.sql
+tools/RESET_ROOT_PASSWORD.bat
+*.env
+.env
+.env.*
+my.cnf
+.my.cnf
+*credentials*
+*secret*
+
+# --- Distribution archives (duplicates of files already in the repo) ---
+*.zip
+*.7z
+*.rar
+
+# --- Office temp / lock files ---
+~$*
+*.tmp
+.~lock.*
+
+# --- IDE / editor ---
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln.docstates
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.ipynb_checkpoints/
+
+# --- OS ---
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store

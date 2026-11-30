@@ -1,0 +1,6 @@
+CategoryID,CategoryCode,CategoryName,IsGrandSlam
+1,G,Grand Slam,1
+2,M,Masters 1000,0
+3,500,ATP 500,0
+4,250,ATP 250,0
+5,F,ATP Tour Finals,0
