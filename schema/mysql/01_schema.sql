@@ -2,7 +2,7 @@
 --  Professional Tennis Analytics Database - MySQL 8.0 schema
 --  CSC 5023 Advanced Database Systems
 --
---  Logically identical to access/TennisAnalytics.accdb:
+--  Logically identical to data/TennisAnalytics.accdb:
 --  13 tables, 16 foreign keys, 14 CHECK constraints.
 --  Surrogate keys are supplied by the ETL, never generated here,
 --  so both databases hold identical key values.

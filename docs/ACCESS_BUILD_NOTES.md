@@ -1,6 +1,6 @@
 # Access Build Notes and SQL Dialect Findings
 **Professional Tennis Analytics Database · CSC 5023 · Virginia Borja**
-Built 2026-09-28 · `access/TennisAnalytics.accdb` (13.4 MB)
+Built 2026-09-28 · `data/TennisAnalytics.accdb` (13.4 MB)
 
 These are findings from actually building the database, not predictions. They feed
 Part 1 Section 2 (User Guide) and the Access-vs-Oracle discussion.
@@ -33,7 +33,7 @@ Part 1 Section 2 (User Guide) and the Access-vs-Oracle discussion.
 | MATCH_STATS | 49,472 |
 | RANKINGS | 25,386 |
 
-Build is fully reproducible: `access/build_access_db.ps1` drops and rebuilds the
+Build is fully reproducible: `schema/access/build_access_db.ps1` drops and rebuilds the
 database from `data/processed/*.csv` in about 25 seconds.
 
 ---

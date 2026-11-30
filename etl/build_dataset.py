@@ -4,10 +4,10 @@ CSC 5023 Advanced Database Systems
 
 Reads the raw TML-Database season files and player master from data/raw/,
 decomposes the denormalized 50-column match rows into the 3NF relational
-tables described in design/PHASE1_DESIGN.md, and writes load-ready CSVs to
+tables described in docs/PHASE1_DESIGN.md, and writes load-ready CSVs to
 data/processed/.
 
-Both the Access and the Oracle databases load from these same output files,
+Both the Access and the MySQL databases load from these same output files,
 which is what guarantees the two implementations hold identical data.
 
 Run:  python etl/build_dataset.py

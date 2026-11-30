@@ -1,7 +1,7 @@
 # Schema and Query Reference
 **Professional Tennis Analytics Database · CSC 5023 · Virginia Borja**
 
-Every table and every saved query in `access/TennisAnalytics.accdb`, what it holds,
+Every table and every saved query in `data/TennisAnalytics.accdb`, what it holds,
 why it exists, and what you can say about it. This is the raw material for Part 1
 Section 2 of the User Guide and for the live demonstration.
 

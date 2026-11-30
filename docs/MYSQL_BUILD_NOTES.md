@@ -154,7 +154,7 @@ the same four answers.
 | Host | `localhost:3306` |
 | Schema | `tennis_analytics` |
 | Application user | `tennis_app` |
-| Password | in `mysql/00_setup_user.sql` — local development only |
+| Password | placeholder in `schema/mysql/00_setup_user.sql`; set your own before running |
 
 The application user has full rights on `tennis_analytics` plus the `FILE` privilege
 needed for `LOAD DATA INFILE`. Nothing outside that schema is accessible to it, which
