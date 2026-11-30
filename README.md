@@ -181,7 +181,13 @@ The code, schema, queries and documentation in this repository are the author's 
 
 ![ER Diagram](docs/er-diagram.png)
 
-> **Note:** `docs/er-diagram.png` is not yet in the repository — no diagram image existed in the project files. Export one from Access (*Database Tools → Relationships → Relationship Report*) or MySQL Workbench (*Database → Reverse Engineer*), save it to that path, and this section will render.
+All thirteen tables with their columns, primary keys, foreign keys and delete rules. Dashed connectors are `ON DELETE CASCADE`; the crow's foot marks the many side. Also available as [`docs/er-diagram.svg`](docs/er-diagram.svg) for a scalable version.
+
+The diagram is **generated from the DDL**, not drawn by hand — [`tools/generate_er_diagram.py`](tools/generate_er_diagram.py) parses `schema/mysql/01_schema.sql` and renders it, so it cannot drift out of sync with the schema. Regenerate after any schema change:
+
+```powershell
+python tools/generate_er_diagram.py
+```
 
 ---
 
