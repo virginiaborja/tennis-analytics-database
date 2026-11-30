@@ -17,12 +17,20 @@ tennis_analytics_dump.sql
 *.dump
 *.bak
 
-# --- Large data: raw source CSVs and full generated load files ---
-#     Committed instead: data/reference/ (full lookup tables)
-#                        data/samples/   (coherent 200-match slice)
-#     Regenerate the full set with: python etl/build_dataset.py
+# --- Source-derived data (TML-Database: non-commercial, no redistribution) ---
+#     Only the generic lookup tables are committed: TOURS, COUNTRIES,
+#     SURFACES, ROUNDS, TOURNAMENT_CATEGORIES.
+#     Everything below is regenerated with: python etl/build_dataset.py
 data/raw/
 data/processed/
+data/samples/
+data/reference/PLAYERS.csv
+data/reference/TOURNAMENTS.csv
+data/reference/TOURNAMENT_EDITIONS.csv
+
+# --- Coursework submissions kept locally, not published ---
+docs/proposal/
+docs/writeups/Access Demo Speaker Notes - Borja.docx
 
 # --- Local credentials / machine-specific setup (never commit) ---
 tools/reset_init.sql

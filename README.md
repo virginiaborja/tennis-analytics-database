@@ -167,7 +167,9 @@ The 50-column season format follows Jeff Sackmann's `tennis_atp` layout plus an 
 
 Current terms are published at <https://stats.tennismylife.org/tennis-match-database#usage-terms>.
 
-Accordingly, **no raw source files are redistributed in this repository.** `data/raw/` is excluded by `.gitignore`; `etl/build_dataset.py` expects you to download the season files yourself from the link above. What *is* committed under `data/reference/` and `data/samples/` are small normalised subsets derived from that data, kept only so the schema and queries can be demonstrated.
+Accordingly, **no source-derived data is published in this repository** — neither the raw season files nor any table built from them. `etl/build_dataset.py` expects you to download the season files yourself from the link above.
+
+The only data committed here is the set of generic lookup tables the schema depends on — `TOURS`, `COUNTRIES`, `SURFACES`, `ROUNDS` and `TOURNAMENT_CATEGORIES` — which are coded vocabularies (surface names, round ordering, IOC country codes) rather than match data. Everything else, including `PLAYERS`, `TOURNAMENTS`, `TOURNAMENT_EDITIONS` and all the fact tables, is regenerated locally by the ETL. See [`data/README.md`](data/README.md) for the full rebuild procedure.
 
 ### Attribution
 
@@ -200,15 +202,14 @@ schema/
   access/   build_access_db.ps1 builds the .accdb: tables → PKs → FKs → constraints → load → saved queries
             verify_access_db.ps1
 data/
-  reference/  lookup + entity tables, complete (TOURS, COUNTRIES, SURFACES, ROUNDS,
-              CATEGORIES, TOURNAMENTS, TOURNAMENT_EDITIONS, PLAYERS)
-  samples/    coherent 200-match slice of the fact tables — joinable, not just file heads
+  reference/  generic lookup tables only (TOURS, COUNTRIES, SURFACES, ROUNDS,
+              TOURNAMENT_CATEGORIES) — match data is not redistributed; see data/README.md
   load/       02_load.sql        LOAD DATA INFILE, parent-first so a clean load proves referential integrity
   schema.ini  column types for the Access text import driver
 queries/      03_views.sql  16 analytical views · DEMO_MySQL.sql  presentation walkthrough
 etl/          build_dataset.py  raw → normalised CSVs · validate_dataset.py
-docs/         design, build notes, schema reference, write-ups, proposal
-tools/        parity harness and setup helpers
+docs/         design, build notes, schema reference, ER diagram, write-ups
+tools/        ER diagram generator, parity harness, setup helpers
 ```
 
 ### Rebuilding
@@ -226,7 +227,14 @@ SOURCE queries/03_views.sql;
 powershell -ExecutionPolicy Bypass -File schema\access\build_access_db.ps1
 ```
 
-The full generated CSVs, the built `.accdb` and the complete MySQL dump are **not committed** — they are large binaries and regenerable. `python etl/build_dataset.py` reproduces the CSVs from the raw source data. See [`data/README.md`](data/README.md).
+Step 3 needs the full CSVs, which are **not committed** — the match data is licensed for non-commercial use and may not be redistributed, and the built `.accdb` and MySQL dump are large and regenerable besides. Download the season files from [TML-Database](https://github.com/Tennismylife/TML-Database) into `data/raw/`, then:
+
+```powershell
+python etl/build_dataset.py      # writes all 13 tables to data/processed/
+python etl/validate_dataset.py   # row counts and referential integrity checks
+```
+
+Full procedure in [`data/README.md`](data/README.md).
 
 ---
 
