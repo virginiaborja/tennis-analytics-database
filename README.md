@@ -175,7 +175,7 @@ The only data committed here is the set of generic lookup tables the schema depe
 
 > Match and player data: **TML-Database** by TennisMyLife (in partnership with CanalTenis), collected per its README from "the ATP official website, newspapers, blogs, and other tennis stats sites". Column format derived from **Jeff Sackmann's `tennis_atp`** (Creative Commons Attribution-NonCommercial-ShareAlike). TML's README notes that "separate third-party rights may apply."
 
-The code, schema, queries and documentation in this repository are the author's own coursework. The data is not, and is redistributed only in the derived form described above.
+The code, schema, queries and documentation are my own coursework; the match data is not included and must be downloaded from TML-Database.
 
 ---
 
