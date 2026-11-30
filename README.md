@@ -150,6 +150,33 @@ Building the same model on both platforms surfaced concrete dialect differences,
 
 ---
 
+## Data source & license
+
+Raw match and player data comes from **TML-Database (TennisMyLife)** — <https://github.com/Tennismylife/TML-Database> · <https://stats.tennismylife.org/tennis-match-database>
+
+The 50-column season format follows Jeff Sackmann's `tennis_atp` layout plus an `indoor` flag and finer category codes. Sackmann's `tennis_atp` and `tennis_wta` repositories were removed from GitHub (verified via the GitHub API, 2026-09-09), so TML-Database — which its own README describes as "Based on Jeff Sackmann's work" — was selected as a live, maintained replacement. Kaggle ATP datasets were rejected as re-uploads with less clear provenance. The full source evaluation is in [`docs/PHASE1_DESIGN.md`](docs/PHASE1_DESIGN.md) §G.
+
+### Terms of use
+
+**Read this before reusing the data.** As of 2026-11-30 the TML-Database repository carries **no license file** — the GitHub API reports `license: null`. Its terms exist only as prose in the README:
+
+- "The datasets are provided for personal, educational and non-commercial research use."
+- "Redistribution or resale of the raw database is not authorized by these public terms."
+- "No commercial use is authorized by these public terms." Commercial use "requires prior express written permission from TennisMyLife".
+- Users are asked to "acknowledge the sources of the data".
+
+Current terms are published at <https://stats.tennismylife.org/tennis-match-database#usage-terms>.
+
+Accordingly, **no raw source files are redistributed in this repository.** `data/raw/` is excluded by `.gitignore`; `etl/build_dataset.py` expects you to download the season files yourself from the link above. What *is* committed under `data/reference/` and `data/samples/` are small normalised subsets derived from that data, kept only so the schema and queries can be demonstrated.
+
+### Attribution
+
+> Match and player data: **TML-Database** by TennisMyLife (in partnership with CanalTenis), collected per its README from "the ATP official website, newspapers, blogs, and other tennis stats sites". Column format derived from **Jeff Sackmann's `tennis_atp`** (Creative Commons Attribution-NonCommercial-ShareAlike). TML's README notes that "separate third-party rights may apply."
+
+The code, schema, queries and documentation in this repository are the author's own coursework. The data is not, and is redistributed only in the derived form described above.
+
+---
+
 ## ER Diagram
 
 ![ER Diagram](docs/er-diagram.png)

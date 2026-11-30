@@ -15,7 +15,7 @@ Excluded by `.gitignore`, still present locally, all regenerable:
 
 | Path | Size | Regenerate with |
 |---|---|---|
-| `raw/` | 6.3 MB — 11 raw season CSVs | original source download |
+| `raw/` | 6.3 MB — 11 raw season CSVs | download from [TML-Database](https://github.com/Tennismylife/TML-Database) — see the licence note below |
 | `processed/` | 4.8 MB — full normalised load files | `python etl/build_dataset.py` |
 | `TennisAnalytics.accdb` | 13.8 MB | `schema\access\build_access_db.ps1` |
 | `tennis_analytics_dump.sql` | 5.4 MB full dump | `mysqldump`, or the schema + load scripts |
@@ -25,6 +25,12 @@ Excluded by `.gitignore`, still present locally, all regenerable:
 `02_load.sql` uses `LOAD DATA INFILE`, which MySQL restricts to the folder named by `@@secure_file_priv` (by default `C:\ProgramData\MySQL\MySQL Server 8.0\Uploads`). Copy `data/processed/*.csv` there first, then run the script.
 
 Row counts in the full set: 24,880 matches · 64,792 match sets · 49,472 stat rows · 25,422 tournament entries · 25,386 ranking snapshots.
+
+## Source and licence
+
+Raw data: **TML-Database (TennisMyLife)** — <https://github.com/Tennismylife/TML-Database>
+
+That repository has **no license file** (`license: null`); its README grants "personal, educational and non-commercial research use" only and states that "redistribution or resale of the raw database is not authorized". That is why `raw/` is gitignored rather than committed — it must be downloaded from the source, not from here. `reference/` and `samples/` hold derived, normalised subsets only. Full attribution is in the [root README](../README.md#data-source--license).
 
 ## Scope
 
