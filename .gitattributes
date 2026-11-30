@@ -1,0 +1,6 @@
+# GitHub Linguist
+#
+# Linguist classifies SQL as type "data", which is excluded from the
+# repository language bar by default. This repository is primarily SQL,
+# so mark it detectable.
+*.sql linguist-detectable=true
